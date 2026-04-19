@@ -1,0 +1,226 @@
+:root {
+    --primary: #ff4d6d;
+    --secondary: #ff758c;
+    --bg: #f8f9fa;
+    --white: #ffffff;
+    --text: #333;
+    --shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* 1. Header & Navigation */
+header {
+    background: var(--primary);
+    color: white;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+.logo { font-size: 1.5rem; font-weight: bold; cursor: pointer; }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover { opacity: 0.8; }
+/* Home section ko full-screen cover dene ke liye */
+/* Home section layout fix */
+#home.content-section {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.hero {
+    /* Background Image setup */
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070');
+    background-size: cover;
+    background-position: center;
+    height: 90vh; /* Screen ki height */
+    
+    /* Content ko upar-niche align karne ke liye */
+    display: flex;
+    flex-direction: column;  /* Items ek ke niche ek aayenge */
+    align-items: center;     /* Horizontal center */
+    justify-content: center;    /* Vertical center */
+    text-align: center;
+    color: white;
+}
+
+.hero-content {
+    margin-bottom: 20px; /* Text aur button ke beech gap */
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin: 0;
+    font-weight: bold;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin: 10px 0 0 0;
+    opacity: 0.9;
+}
+
+/* Explore Menu Button Position */
+.hero .btn-main {
+    width: auto; 
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    background: var(--primary);
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+    transition: 0.3s;
+}
+
+.hero .btn-main:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+}
+/* 3. 🟢 SPA Logic: Page Switching */
+.content-section { 
+    display: none; 
+    padding: 40px 8%; 
+    min-height: 80vh;
+}
+
+.content-section.active { 
+    display: block !important; 
+    animation: fadeIn 0.4s ease-in;
+}
+
+/* Auth Pages (Login & Register side-by-side fix) */
+#auth-pages.active {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* 4. 🟢 STRUCTURED GRID: Menu items */
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.food-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.food-card:hover { transform: translateY(-5px); }
+.food-card img { width: 100%; height: 200px; object-fit: cover; }
+
+/* 5. 🔵 PROFILE LAYOUT: Cart & History */
+.profile-layout {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 30px;
+}
+
+.cart-side { flex: 1; min-width: 320px; }
+.history-side { flex: 2; min-width: 450px; }
+
+/* 6. Auth & General Cards */
+.auth-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 400px; /* Boxes zyada bade na ho jayein */
+}
+
+.auth-card input, .auth-card select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.btn-main {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.btn-main:hover { background: var(--secondary); transform: translateY(-2px); }
+
+/* 7. 🟠 Tables Logic */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #eee;
+    text-align: left;
+}
+
+th { background: var(--primary); color: white; }
+
+/* 8. 🔴 Receipt Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+    background: white;
+    margin: 5% auto;
+    padding: 30px;
+    width: 350px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+/* 9. 🖨️ PRINT LOGIC */
+@media print {
+    body * { visibility: hidden; }
+    #printable-receipt, #printable-receipt * { visibility: visible; }
+    #printable-receipt { position: absolute; left: 0; top: 0; width: 100%; border: none; }
+    .no-print { display: none !important; }
+}

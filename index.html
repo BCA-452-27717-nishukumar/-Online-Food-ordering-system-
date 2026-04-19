@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Foodie 🍔 | Order Now</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo" onclick="showPage('home')">Foodie 🍔</div>
+        <nav id="navbar"></nav>
+    </header>
+
+    <main>
+        <section id="home" class="content-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Hungry? We got you!</h1>
+                    <p>Delicious food delivered straight to your doorstep.</p>
+                </div>
+                <button class="btn-main" onclick="showPage('menu')">Explore Menu</button>
+            </div>
+        </section>
+
+        <section id="menu" class="content-section">
+            <h2 class="title">Our Popular Menu</h2>
+            <div id="food-list" class="food-grid"></div>
+        </section>
+
+        <section id="profile" class="content-section">
+            <div class="auth-card">
+                <h2>Your Cart 🛒</h2>
+                <div id="cart-container"></div>
+                <div id="cart-total" style="font-weight:bold; margin: 15px 0;"></div>
+                
+                <div style="text-align:left; margin-bottom: 20px;">
+                    <label><b>Choose Payment Method:</b></label>
+                    <select id="payment-method" class="auth-card" style="width:100%; margin-top:5px;">
+                        <option value="COD">Cash on Delivery (COD)</option>
+                        <option value="UPI">UPI / Online Payment</option>
+                    </select>
+                </div>
+                <button class="btn-main" onclick="placeOrder()">Place Order & Pay</button>
+            </div>
+
+            <div class="auth-card" style="margin-top: 30px; max-width: 800px; margin-left:auto; margin-right:auto;">
+                <h2>My Order History 📜</h2>
+                <div id="orders-list"></div>
+            </div>
+        </section>
+
+        <section id="login" class="content-section">
+            <div class="auth-card">
+                <h2>Login</h2>
+                <input type="email" id="login-email" placeholder="Email">
+                <input type="password" id="login-pass" placeholder="Password">
+                <button class="btn-main" onclick="loginUser()">Login</button>
+                
+                <div style="margin-top:15px; font-size: 0.9rem; text-align: center;">
+                    <p onclick="showPage('forgot-password')" style="cursor:pointer; color:#ff4d6d;">Forgot Password?</p>
+                    <p onclick="showPage('recover-email')" style="cursor:pointer; color:#666;">Forgot Email? (Find by Name)</p>
+                    <p onclick="showPage('register')" style="cursor:pointer; color:#ff4d6d; margin-top:10px;">New User? Register</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="content-section">
+            <div class="auth-card">
+                <h2>Register</h2>
+                <input type="text" id="reg-name" placeholder="Full Name">
+                <input type="email" id="reg-email" placeholder="Email">
+                <input type="password" id="reg-pass" placeholder="Password">
+                <button class="btn-main" onclick="registerUser()">Create Account</button>
+            </div>
+        </section>
+
+        <section id="forgot-password" class="content-section">
+            <div class="auth-card" style="margin: auto;">
+                <h2>Reset Password 🔑</h2>
+                <p style="font-size: 0.9rem; color: #666;">Enter your email to receive a 6-digit token.</p>
+                <input type="email" id="fp-email" placeholder="Your Registered Email">
+                <button class="btn-main" onclick="requestToken()">Get Reset Token</button>
+
+                <div id="reset-area" style="display:none; margin-top:20px; border-top: 1px solid #eee; padding-top: 20px;">
+                    <input type="text" id="fp-token" placeholder="Enter 6-digit Token">
+                    <input type="password" id="fp-new-pass" placeholder="Enter New Password">
+                    <button class="btn-main" onclick="updatePassword()">Update Password</button>
+                </div>
+                <p onclick="showPage('login')" style="cursor:pointer; color:#999; margin-top:15px; text-align:center;">Back to Login</p>
+            </div>
+        </section>
+
+        <section id="recover-email" class="content-section">
+            <div class="auth-card" style="margin: auto;">
+                <h2>Find Your Email 🔍</h2>
+                <p style="font-size: 0.9rem; color: #666;">Enter your full name to find your email.</p>
+                <input type="text" id="rec-name" placeholder="Full Name (Exactly as registered)">
+                <button class="btn-main" onclick="findEmail()">Find My Email</button>
+                <div id="email-found-box" style="margin-top:20px; font-weight:bold; color:var(--primary); text-align:center;"></div>
+                <p onclick="showPage('login')" style="cursor:pointer; color:#999; margin-top:15px; text-align:center;">Back to Login</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="receipt-modal" class="modal">
+        <div class="modal-content" id="printable-receipt">
+            <h2 style="color:#ff4d6d">Order Receipt 🧾</h2>
+            <hr>
+            <div id="r-items" style="text-align:left; margin: 20px 0;"></div>
+            <p><strong>Total Amount: ₹<span id="r-total"></span></strong></p>
+            <p><strong>Payment Method: </strong> <span id="r-method"></span></p>
+            <div class="no-print" style="margin-top: 20px;">
+                <button class="btn-main" onclick="window.print()">Print Receipt 🖨️</button>
+                <button onclick="closeReceipt()" style="background:#ddd; border:none; padding:10px; border-radius:5px; cursor:pointer;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>

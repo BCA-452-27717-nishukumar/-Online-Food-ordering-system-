@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Foodie Admin | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+        .file-label { display: block; margin-top: 10px; font-size: 14px; color: #555; text-align: left; margin-left: 5%; }
+    </style>
+</head>
+<body style="background: #f0f2f5;">
+
+<header style="background: #333;">
+    <div class="logo">Foodie Admin 🛠️</div>
+    <nav><a href="index.html">View Site</a></nav>
+</header>
+
+<div class="admin-grid">
+    <div class="card">
+        <h3>Add New Food Item</h3>
+        <input type="text" id="p-name" placeholder="Food Name" class="auth-card" style="width:90%">
+        <input type="number" id="p-price" placeholder="Price" class="auth-card" style="width:90%">
+        
+        <label class="file-label">Select Food Photo:</label>
+        <input type="file" id="p-image-file" class="auth-card" style="width:90%" accept="image/*">
+        
+        <button class="btn-main" onclick="addProduct()">Upload & Add Item</button>
+    </div>
+
+    <div class="card" id="stats">
+        <h3>Business Overview</h3>
+        <p id="total-sales">Total Sales: ₹0</p>
+        <p id="total-orders">Total Orders: 0</p>
+    </div>
+
+    <div class="card" style="grid-column: span 2;">
+        <h3>Customer Orders</h3>
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Customer</th><th>Details</th><th>Amount</th><th>Payment status</th><th>Date</th><th>Delivery status</th></tr>
+            </thead>
+            <tbody id="admin-orders-list"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const API = 'backend.php';
+
+    async function addProduct() {
+        const name = document.getElementById('p-name').value;
+        const price = document.getElementById('p-price').value;
+        const imageFile = document.getElementById('p-image-file').files[0];
+
+        // Validation
+        if(!name || !price || !imageFile) {
+            return alert("fill the all field then delect photo!");
+        }
+
+        // File upload ke liye FormData banayein
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('price', price);
+        formData.append('image', imageFile);
+
+        try {
+            const res = await fetch(`${API}?action=admin_add_product`, {
+                method: 'POST',
+                // Note: FormData bhejte waqt 'Content-Type' header nahi lagate
+                body: formData 
+            });
+            const data = await res.json();
+            alert(data.message);
+            if(data.status === 'success') location.reload();
+        } catch (err) {
+            console.error(err);
+            alert("Error: Server response sahi nahi hai.");
+        }
+    }
+
+    async function loadAdminData() {
+        const res = await fetch(`${API}?action=admin_get_orders`);
+        const orders = await res.json();
+        
+        const list = document.getElementById('admin-orders-list');
+        let totalSales = 0;
+
+        list.innerHTML = orders.map(o => {
+            totalSales += parseFloat(o.total_amount);
+            const items = JSON.parse(o.order_details).map(i => i.name).join(', ');
+            return `<tr>
+                <td>#${o.id}</td>
+                <td>${o.user_name}</td>
+                <td>${items}</td>
+                <td>₹${o.total_amount}</td>
+                <td>₹${o.payment_status}</td>
+                <td>${o.order_date}</td>
+                 <td>${o.delivery_date}</td>
+            </tr>`;
+        }).join('');
+
+        document.getElementById('total-sales').innerText = `Total Sales: ₹${totalSales}`;
+        document.getElementById('total-orders').innerText = `Total Orders: ${orders.length}`;
+    }
+
+    window.onload = loadAdminData;
+</script>
+</body>
+</html>
